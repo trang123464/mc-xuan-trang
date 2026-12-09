@@ -47,7 +47,7 @@ footer{padding:30px;text-align:center;font-size:.78rem;color:var(--muted);letter
 <section class="section closing"><div class="container center"><span class="eyebrow" data-i18n="closingEyebrow">Let’s create a memorable event</span><h2 class="section-title" data-i18n="closingTitle">Sự kiện đã sẵn sàng</h2><p class="lead" data-i18n="closingLead">Bạn cần một người thấu hiểu văn hoá để giữ trọn từng nhịp cảm xúc?</p><p class="closing-copy" data-i18n="closingCopy">Trang ở đây để lắng nghe và đồng hành, ứng biến linh hoạt để giúp Quý Công ty tận hưởng trọn vẹn những kỷ niệm đáng nhớ.</p><a class="email-link" href="#about" data-i18n="closingCta">Bắt đầu kết nối cùng Trang ↗</a></div></section>
 </main><div class="album-modal" id="albumModal" aria-hidden="true"><div class="album-panel" role="dialog" aria-modal="true" aria-labelledby="albumTitle"><button class="album-close" type="button" aria-label="Đóng">×</button><div class="album-photo"><img id="albumImage" src="" alt=""><div id="albumPhotoGrid" class="album-photo-grid" hidden></div><div id="albumEmpty" class="album-empty" hidden><div><strong>Album đang được chuẩn bị</strong><span>Hình ảnh của sự kiện sẽ được cập nhật trong thời gian tới.</span></div></div></div><div class="album-meta"><div><span class="eyebrow">Event moments</span><h2 id="albumTitle">Album sự kiện</h2><p id="albumDescription" style="color:var(--muted);font-size:.84rem">Hình ảnh sự kiện sẽ được cập nhật sau.</p></div><a class="drive-link" id="albumDrive" href="https://drive.google.com/drive/folders/1voaYHIOaWO4IWmVxT4R4QGSHzeNPU0HR?usp=sharing" target="_blank" rel="noopener">Mở album ảnh & video trên Drive ↗</a></div></div></div><footer>© 2026 MC Xuân Trang · Professional Event Host</footer>
 <script>
-const modal=document.getElementById('albumModal'),albumImage=document.getElementById('albumImage'),albumTitle=document.getElementById('albumTitle'),albumDrive=document.getElementById('albumDrive');function openAlbum(tile){const img=tile.querySelector('img'),caption=tile.querySelector('figcaption');albumImage.src=img.src;albumImage.alt=img.alt;albumTitle.textContent=caption.textContent.replace('  ·  Xem album','');albumDrive.href=tile.dataset.drive;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function closeAlbum(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}document.querySelectorAll('.event-tile').forEach(tile=>{tile.addEventListener('click',()=>openAlbum(tile));tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAlbum(tile)}})});modal.querySelector('.album-close').addEventListener('click',closeAlbum);modal.addEventListener('click',e=>{if(e.target===modal)closeAlbum()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAlbum()});const header=document.getElementById('header');window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>40),{passive:true});
+const modal=document.getElementById('albumModal'),albumImage=document.getElementById('albumImage'),albumTitle=document.getElementById('albumTitle'),albumDrive=document.getElementById('albumDrive');function openAlbum(tile){const img=tile.querySelector('img'),caption=tile.querySelector('figcaption');albumImage.src=img.src;albumImage.alt=img.alt;albumImage.hidden=false;document.getElementById('albumPhotoGrid').hidden=true;document.getElementById('albumEmpty').hidden=true;albumTitle.textContent=caption.textContent.replace('  ·  Xem album','');albumDrive.href=tile.dataset.drive;albumDrive.style.display='inline-flex';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function closeAlbum(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}document.querySelectorAll('.event-tile').forEach(tile=>{tile.addEventListener('click',()=>openAlbum(tile));tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAlbum(tile)}})});modal.querySelector('.album-close').addEventListener('click',closeAlbum);modal.addEventListener('click',e=>{if(e.target===modal)closeAlbum()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAlbum()});const header=document.getElementById('header');window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>40),{passive:true});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const cats=[
 {id:'gala',vi:'Gala Dinner & Year End Party',ja:'Gala Dinner・忘年会',en:'Gala Dinner & Year-End Party',dv:'Tiệc gala, tiệc tất niên, lễ vinh danh và những chương trình kết nối tập thể.',dj:'ガラディナー、忘年会、表彰式、社内交流イベント。',de:'Gala dinners, year-end parties, award ceremonies and team celebrations.'},
@@ -57,6 +57,8 @@ const cats=[
 {id:'bilingual',vi:'Bilingual & Multilingual MC',ja:'バイリンガル・多言語司会',en:'Bilingual & Multilingual MC',dv:'Dẫn dắt chương trình bằng tiếng Việt, tiếng Nhật, tiếng Anh và kết hợp đa ngôn ngữ.',dj:'ベトナム語・日本語・英語を組み合わせたバイリンガル・多言語司会。',de:'Hosting in Vietnamese, Japanese, English and multilingual combinations.'}
 ];
 let currentLang='vi';
+// Mỗi mảng tương ứng 6 album; bổ sung đường dẫn ảnh vào đúng album khi có tư liệu.
+const eventAlbums=Object.fromEntries(cats.map(cat=>[cat.id,Array.from({length:6},()=>[])]));
 const categoriesRoot=document.getElementById('eventCategories');
 const albumModal=document.getElementById('albumModal');
 const albumImage=document.getElementById('albumImage');
@@ -96,11 +98,18 @@ function openEventAlbum(cat,eventNo){
  document.getElementById('albumTitle').textContent=title;
  document.getElementById('albumDescription').textContent=cat[currentLang]+' · '+(currentLang==='ja'?'写真は今後追加予定です。':currentLang==='en'?'Event photos will be added here soon.':'Album riêng của '+cat.vi+'. Hình ảnh sẽ được bổ sung sau.');
  albumImage.hidden=true;
- albumPhotoGrid.hidden=true;
  albumPhotoGrid.innerHTML='';
- albumEmpty.hidden=false;
- albumEmpty.querySelector('strong').textContent=currentLang==='ja'?'アルバム準備中':currentLang==='en'?'Album coming soon':'Album đang được chuẩn bị';
- albumEmpty.querySelector('span').textContent=currentLang==='ja'?'このイベントの写真は後日追加いたします。':currentLang==='en'?'Photos from this event will be added here later.':'Hình ảnh của sự kiện sẽ được cập nhật trong thời gian tới.';
+ const photos=eventAlbums[cat.id][eventNo-1];
+ if(photos.length){
+  albumEmpty.hidden=true;
+  albumPhotoGrid.hidden=false;
+  photos.forEach((src,index)=>{const img=document.createElement('img');img.src=src;img.alt=title+' – '+(index+1);img.loading='lazy';albumPhotoGrid.appendChild(img)});
+ }else{
+  albumPhotoGrid.hidden=true;
+  albumEmpty.hidden=false;
+  albumEmpty.querySelector('strong').textContent=currentLang==='ja'?'アルバム準備中':currentLang==='en'?'Album coming soon':'Album đang được chuẩn bị';
+  albumEmpty.querySelector('span').textContent=currentLang==='ja'?'このイベントの写真は後日追加いたします。':currentLang==='en'?'Photos from this event will be added here later.':'Hình ảnh của sự kiện sẽ được cập nhật trong thời gian tới.';
+ }
  albumDriveLink.style.display='none';
  albumModal.classList.add('open');
  albumModal.setAttribute('aria-hidden','false');
