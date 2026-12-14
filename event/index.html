@@ -184,7 +184,7 @@ function openEventAlbum(cat,eventNo){
  if(item[2]){
   const loading=document.createElement('p');loading.textContent='Đang tải ảnh...';albumPhotoGrid.appendChild(loading);
   fetch(item[2]).then(response=>{if(!response.ok)throw new Error('Không thể tải danh sách ảnh');return response.json();}).then(files=>{
-   const photos=files.filter(file=>file.type==='file'&&/\\.(jpe?g|png|webp|gif)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+   const photos=files.filter(file=>file.type==='file'&&/\.(jpe?g|png|webp|gif)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
    albumPhotoGrid.innerHTML='';
    if(!photos.length)throw new Error('Album chưa có tệp ảnh hợp lệ');
    document.getElementById('albumDescription').textContent=photos.length+' ảnh trong album Japan Airlines – 30th Anniversary.';
