@@ -5,13 +5,13 @@ Tải ảnh của từng sự kiện vào đúng thư mục album bên dưới. 
 ## 6 album
 
 1. `1.1_JAPAN_AIRLINES_30TH_ANNIVERSARY`
-2. `1.2_ACECOOK_VIETNAM_30TH_ANNIVERSARY`
+2. `1.2_SUMI_HANEL_30TH_ANNIVERSARY`
 3. `1.3_PENTA_OCEAN_VIETNAM_30TH_ANNIVERSARY`
 4. `1.4_KOYU_UNITEK_10TH_ANNIVERSARY`
 5. `1.5_SANKYU_VIETNAM_YEAR_END_PARTY`
 6. `1.6_DAIKAN_VIETNAM_YEAR_END_PARTY`
 
-**Lưu ý:** Đây là tên thư mục gợi ý dựa trên các sự kiện đã được nhắc đến trong dự án. Chỉ đưa ảnh vào album nếu đúng là ảnh của sự kiện đó. Nếu một sự kiện không có ảnh phù hợp, để trống và báo lại để thay bằng album thực tế khác.
+**Lưu ý:** Chỉ đưa ảnh vào album nếu đúng là ảnh của sự kiện đó. Nếu một sự kiện không có ảnh phù hợp, để trống và báo lại để thay bằng album thực tế khác.
 
 ## Cách tải ảnh
 
