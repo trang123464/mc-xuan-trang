@@ -166,8 +166,7 @@ bilingual:[
 ['Ahamove – Livestream Event','images/albums/05/05-02-ahamove-livestream-event.jpg'],
 ['AEON MALL – Press Event','images/albums/05/05-03-aeon-mall-press-event.jpg'],
 ['Fashion Show','images/albums/05/05-04-fashion-show.jpg'],
-['Con Cưng & Morinaga – Partnership Signing','images/albums/05/05-05-con-cung-morinaga-partnership-signing.jpg'],
-['Gamuda Land – ảnh đang chờ bổ sung',null]]
+['Con Cưng & Morinaga – Partnership Signing','images/albums/05/05-05-con-cung-morinaga-partnership-signing.jpg']]
 };
 const categoriesRoot=document.getElementById('eventCategories');
 const albumModal=document.getElementById('albumModal');
@@ -203,8 +202,7 @@ function renderCategories(){
   const title=document.createElement('h3'),description=document.createElement('p');
   const actions=document.createElement('div');actions.className='event-feature-actions';
   const view=document.createElement('button');view.type='button';view.className='event-view-button';view.textContent=currentLang==='ja'?'写真を見る':currentLang==='en'?'View album':'Xem ảnh sự kiện';
-  const consult=document.createElement('a');consult.className='event-consult-button';consult.href='#closing';consult.textContent=currentLang==='ja'?'お問い合わせ ↗':currentLang==='en'?'Enquire ↗':'Đặt lịch tư vấn ↗';
-  actions.append(view,consult);copy.append(title,description,actions);hero.append(image,shade,copy);
+  actions.append(view);copy.append(title,description,actions);hero.append(image,shade,copy);
   const thumbs=document.createElement('div');thumbs.className='event-feature-thumbs';let active=0;
   function setActive(i){
    active=i;const item=albums[i];title.textContent=item[0];
