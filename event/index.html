@@ -134,6 +134,7 @@ const cats=[
 let currentLang='vi';
 const eventAlbums={
 gala:[
+['Japan Airlines – 30th Anniversary','https://raw.githubusercontent.com/trang123464/mc-xuan-trang/main/event/images/albums/01_GALA_DINNER_YEAR_END_PARTY/1.1_JAPAN_AIRLINES_30TH_ANNIVERSARY/1.1_JAPAN_AIRLINES_30TH_ANNIVERSARY/IMG_4706.JPG','https://api.github.com/repos/trang123464/mc-xuan-trang/contents/event/images/albums/01_GALA_DINNER_YEAR_END_PARTY/1.1_JAPAN_AIRLINES_30TH_ANNIVERSARY/1.1_JAPAN_AIRLINES_30TH_ANNIVERSARY?ref=main'],
 ['Year End Party Daikan Vietnam','images/albums/01/01-01-year-end-party-daikan-vietnam.jpg'],
 ['Sumi-Hanel – 30th Anniversary','images/albums/01/01-02-sumi-hanel-30th-anniversary.jpg'],
 ['Sankyu – 20th Anniversary','images/albums/01/01-03-sankyu-20th-anniversary.jpg'],
@@ -177,10 +178,21 @@ const albumDriveLink=document.getElementById('albumDrive');
 function openEventAlbum(cat,eventNo){
  const item=eventAlbums[cat.id][eventNo-1];
  document.getElementById('albumTitle').textContent=item[0];
- document.getElementById('albumDescription').textContent=item[1]?'Ảnh đại diện được chọn từ folder sự kiện gốc.':'Chưa có folder ảnh Gamuda Land trong file ZIP; Trang có thể bổ sung sau.';
+ document.getElementById('albumDescription').textContent=item[2]?'Đang tải toàn bộ ảnh từ album sự kiện.':'Ảnh đại diện được chọn từ folder sự kiện gốc.';
  albumImage.hidden=true;albumPhotoGrid.innerHTML='';
- if(item[1]){albumEmpty.hidden=true;albumPhotoGrid.hidden=false;const img=document.createElement('img');img.src=item[1];img.alt=item[0];img.loading='lazy';albumPhotoGrid.appendChild(img);}
- else{albumPhotoGrid.hidden=true;albumEmpty.hidden=false;albumEmpty.querySelector('strong').textContent='Đang chờ ảnh đại diện';albumEmpty.querySelector('span').textContent='Album sẽ được cập nhật khi có ảnh sự kiện.';}
+ albumEmpty.hidden=true;albumPhotoGrid.hidden=false;
+ if(item[2]){
+  const loading=document.createElement('p');loading.textContent='Đang tải ảnh...';albumPhotoGrid.appendChild(loading);
+  fetch(item[2]).then(response=>{if(!response.ok)throw new Error('Không thể tải danh sách ảnh');return response.json();}).then(files=>{
+   const photos=files.filter(file=>file.type==='file'&&/\\.(jpe?g|png|webp|gif)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+   albumPhotoGrid.innerHTML='';
+   if(!photos.length)throw new Error('Album chưa có tệp ảnh hợp lệ');
+   document.getElementById('albumDescription').textContent=photos.length+' ảnh trong album Japan Airlines – 30th Anniversary.';
+   photos.forEach(file=>{const img=document.createElement('img');img.src=file.download_url;img.alt=item[0];img.loading='lazy';albumPhotoGrid.appendChild(img);});
+  }).catch(()=>{albumPhotoGrid.hidden=true;albumEmpty.hidden=false;albumEmpty.querySelector('strong').textContent='Chưa tải được album ảnh';albumEmpty.querySelector('span').textContent='Vui lòng tải lại trang hoặc thử lại sau.';});
+ }else if(item[1]){
+  const img=document.createElement('img');img.src=item[1];img.alt=item[0];img.loading='lazy';albumPhotoGrid.appendChild(img);
+ }else{albumPhotoGrid.hidden=true;albumEmpty.hidden=false;albumEmpty.querySelector('strong').textContent='Đang chờ ảnh đại diện';albumEmpty.querySelector('span').textContent='Album sẽ được cập nhật khi có ảnh sự kiện.';}
  albumDriveLink.style.display='none';albumModal.classList.add('open');albumModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
 function closeEventAlbum(){albumModal.classList.remove('open');albumModal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
@@ -206,7 +218,7 @@ function renderCategories(){
   const thumbs=document.createElement('div');thumbs.className='event-feature-thumbs';let active=0;
   function setActive(i){
    active=i;const item=albums[i];title.textContent=item[0];
-   description.textContent=item[1]?'Khoảnh khắc tiêu biểu trong chương trình Trang đồng hành.':'Ảnh Gamuda Land sẽ được bổ sung sau.';
+   description.textContent=item[2]?'30th Anniversary · 6 ảnh sự kiện':'Khoảnh khắc tiêu biểu trong chương trình Trang đồng hành.';
    if(item[1]){image.src=item[1];image.style.display='block';hero.classList.remove('is-pending');}
    else{image.removeAttribute('src');image.style.display='none';hero.classList.add('is-pending');}
    view.onclick=()=>openEventAlbum(cat,i+1);
