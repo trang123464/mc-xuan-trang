@@ -186,14 +186,14 @@ const categoriesRoot=document.getElementById('eventCategories');
 const albumModal=document.getElementById('albumModal');
 const albumImage=document.getElementById('albumImage');
 const albumPhotoGrid=document.getElementById('albumPhotoGrid');
-const albumEmpty=document.getElementById('albumEmpty');
+
 const albumDriveLink=document.getElementById('albumDrive');
 function openEventAlbum(cat,eventNo){
  const item=eventAlbums[cat.id][eventNo-1];
  document.getElementById('albumTitle').textContent=item[0];
  document.getElementById('albumDescription').textContent=item[3]|| (Array.isArray(item[2])?'Đang tải toàn bộ ảnh từ album sự kiện.':'Ảnh đại diện được chọn từ folder sự kiện gốc.');
  albumImage.hidden=true;albumPhotoGrid.innerHTML='';
- albumEmpty.hidden=true;albumPhotoGrid.hidden=false;
+ albumPhotoGrid.hidden=false;
  if(Array.isArray(item[2])){
   document.getElementById('albumDescription').textContent=item[2].length+' ảnh trong album '+item[0]+'.';
   item[2].forEach((src,index)=>{const img=document.createElement('img');img.src=src;img.alt=item[0]+' – ảnh '+(index+1);img.loading=index<2?'eager':'lazy';img.onerror=()=>{img.alt='Không tải được ảnh '+(index+1);img.style.display='none';};albumPhotoGrid.appendChild(img);});
