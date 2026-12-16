@@ -166,7 +166,7 @@ function openEventAlbum(cat,eventNo){
   item[2].forEach((src,index)=>{const img=document.createElement('img');img.src=src;img.alt=item[0]+' – ảnh '+(index+1);img.loading=index<2?'eager':'lazy';img.onerror=()=>{img.alt='Không tải được ảnh '+(index+1);img.style.display='none';};albumPhotoGrid.appendChild(img);});
  }else if(item[1]){
   const img=document.createElement('img');img.src=item[1];img.alt=item[0];img.loading='lazy';albumPhotoGrid.appendChild(img);
- }else{albumPhotoGrid.hidden=true;}
+ }else{albumPhotoGrid.hidden=false;const empty=document.createElement('div');empty.className='album-empty';empty.innerHTML='<div><strong>Album đang được cập nhật</strong><span>Hình ảnh của chương trình sẽ xuất hiện tại đây sau khi được tải lên.</span></div>';albumPhotoGrid.appendChild(empty);}
  albumDriveLink.style.display='none';albumModal.classList.add('open');albumModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
 function closeEventAlbum(){albumModal.classList.remove('open');albumModal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
