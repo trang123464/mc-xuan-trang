@@ -112,7 +112,7 @@ footer{padding:30px;text-align:center;font-size:.78rem;color:var(--muted);letter
 .event-feature-hero.is-pending{background:radial-gradient(circle at 72% 25%,#57402d,#151714 56%)}
 @media(max-width:760px){.event-categories{gap:34px;margin-top:38px}.event-feature-panel{border-radius:18px}.event-feature-hero{height:500px;min-height:460px}.event-feature-copy{left:4%;right:4%;bottom:5%;width:92%;padding:16px 17px 15px}.event-feature-copy h3{font-size:clamp(1.9rem,7vw,2.8rem);margin-bottom:8px}.event-feature-copy p{font-size:.82rem;line-height:1.55}.event-feature-actions{margin-top:13px}.event-feature-top{height:auto;min-height:58px;padding:14px 18px;font-size:.56rem;letter-spacing:.14em}.event-feature-hero{height:470px;min-height:430px}.event-feature-shade{background:linear-gradient(90deg,rgba(4,6,5,.82),rgba(4,6,5,.34)),linear-gradient(0deg,rgba(0,0,0,.5),transparent 65%)}.event-feature-copy{left:22px;right:22px;top:auto;bottom:28px;transform:none;width:auto}.event-feature-copy h3{font-size:clamp(2rem,9vw,3rem);margin-bottom:12px}.event-feature-copy p{font-size:.83rem;line-height:1.65}.event-feature-actions{margin-top:18px}.event-view-button,.event-consult-button{padding:11px 16px;font-size:.75rem}.event-feature-thumbs{padding:15px 18px 18px;gap:9px}.event-thumb{flex-basis:90px;height:64px}}
 
-.event-feature-copy.is-entering{animation:eventCopyIn .72s cubic-bezier(.2,.72,.2,1) both}\n@keyframes eventCopyIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}\n.event-feature-image{animation:coverImageIn .85s ease both}\n@keyframes coverImageIn{from{opacity:.35;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}\n@media(prefers-reduced-motion:reduce){.event-feature-copy.is-entering,.event-feature-image{animation:none!important}}\n</style></head>
+.event-feature-copy.is-entering{animation:eventCopyIn .72s cubic-bezier(.2,.72,.2,1) both}\n.event-feature-hero{transition:background-color .6s ease}\n.event-thumb{transition:border-color .45s,opacity .45s,transform .45s,filter .45s}\n@keyframes eventCopyIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}\n.event-feature-image{animation:coverImageIn .85s ease both}\n@keyframes coverImageIn{from{opacity:.35;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}\n@media(prefers-reduced-motion:reduce){.event-feature-copy.is-entering,.event-feature-image{animation:none!important}}\n</style></head>
 <body>
 <header id="header"><div class="container nav"><a class="logo" href="../">XUÂN TRANG</a><nav class="navlinks"><a href="#about">Giới thiệu</a><a href="#partners">Đối tác</a><a href="#services">Lĩnh vực</a><a href="#gallery">Hình ảnh</a><a href="#videos">Thước phim</a><a href="#feedback">Cảm nhận</a><select id="languageSelect" aria-label="Chọn ngôn ngữ"><option value="vi">VI</option><option value="ja">日本語</option><option value="en">EN</option></select></nav></div></header>
 <main>
@@ -190,29 +190,45 @@ function renderCategories(){
   const actions=document.createElement('div');actions.className='event-feature-actions';
   const view=document.createElement('button');view.type='button';view.className='event-view-button';view.textContent=currentLang==='ja'?'写真を見る':currentLang==='en'?'View album':'Xem album';
   actions.append(view);copy.append(title,description,actions);hero.append(image,coverGrid,shade,copy);
-  const thumbs=document.createElement('div');thumbs.className='event-feature-thumbs';let active=0;
+  const thumbs=document.createElement('div');thumbs.className='event-feature-thumbs';let active=0,autoTimer=null;
+  const coverImagesFor=(item,i)=>{
+   if(Array.isArray(item[4])&&item[4].length)return item[4].slice(0,4);
+   if(cat.id==='culture'){
+    if(i===0&&item[1])return [item[1]];
+    if(item[1]&&/COVER_PHOTOS/i.test(item[1]))return [item[1]];
+    if(Array.isArray(item[2])&&item[2].length)return item[2].slice(0,4);
+   }
+   return [];
+  };
   function setActive(i){
-   active=i;const item=albums[i];copy.classList.remove('is-entering');void copy.offsetWidth;copy.classList.add('is-entering');title.textContent=item[0];
+   if(!albums.length)return;
+   active=(i+albums.length)%albums.length;const item=albums[active],coverImages=coverImagesFor(item,active);
+   copy.classList.remove('is-entering');void copy.offsetWidth;copy.classList.add('is-entering');title.textContent=item[0];
    description.textContent=item[3]||(Array.isArray(item[2])?item[2].length+' ảnh sự kiện':'Khoảnh khắc tiêu biểu trong chương trình Trang đồng hành.');
    coverGrid.innerHTML='';
-   if(Array.isArray(item[4])&&item[4].length){
+   if(coverImages.length>1){
     image.removeAttribute('src');image.style.display='none';coverGrid.style.display='grid';
-    item[4].slice(0,4).forEach((src,j)=>{const cell=document.createElement('div');cell.className='event-cover-cell';cell.style.setProperty('--cover-bg','url("'+src.replace(/"/g,'%22')+'")');const im=document.createElement('img');im.src=src;im.alt=item[0]+' – ảnh bìa '+(j+1);im.loading='lazy';cell.appendChild(im);coverGrid.appendChild(cell);});
+    coverImages.forEach((src,j)=>{const cell=document.createElement('div');cell.className='event-cover-cell';cell.style.setProperty('--cover-bg','url("'+src.replace(/"/g,'%22')+'")');const im=document.createElement('img');im.src=src;im.alt=item[0]+' – ảnh bìa '+(j+1);im.loading='lazy';cell.appendChild(im);coverGrid.appendChild(cell);});
     hero.classList.remove('is-pending');
-   }else if(item[1]){
-    coverGrid.style.display='none';image.src=item[1];image.style.display='block';hero.classList.remove('is-pending');
+   }else if(coverImages.length===1||item[1]){
+    coverGrid.style.display='none';image.src=coverImages[0]||item[1];image.style.display='block';hero.classList.remove('is-pending');
    }else{coverGrid.style.display='none';image.removeAttribute('src');image.style.display='none';hero.classList.add('is-pending');}
-   view.onclick=()=>openEventAlbum(cat,i+1);
-   [...thumbs.children].forEach((button,j)=>button.classList.toggle('active',j===i));
+   view.onclick=()=>openEventAlbum(cat,active+1);
+   [...thumbs.children].forEach((button,j)=>button.classList.toggle('active',j===active));
   }
+  const startAuto=()=>{if(autoTimer||albums.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;autoTimer=setInterval(()=>setActive(active+1),9000);};
+  const stopAuto=()=>{if(autoTimer){clearInterval(autoTimer);autoTimer=null;}};
   albums.forEach((item,i)=>{
    const button=document.createElement('button');button.type='button';button.className='event-thumb';button.setAttribute('aria-label',item[0]);
-   if(Array.isArray(item[4])&&item[4].length){const mini=document.createElement('div');mini.className='event-thumb-grid';item[4].forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';mini.appendChild(im);});button.appendChild(mini);}
-   else if(item[1]){const im=document.createElement('img');im.src=item[1];im.alt='';im.loading='lazy';button.appendChild(im);}
+   const coverImages=coverImagesFor(item,i);
+   if(coverImages.length>1){const mini=document.createElement('div');mini.className='event-thumb-grid';coverImages.forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';mini.appendChild(im);});button.appendChild(mini);}
+   else if(coverImages.length===1||item[1]){const im=document.createElement('img');im.src=coverImages[0]||item[1];im.alt='';im.loading='lazy';button.appendChild(im);}
    else{const span=document.createElement('span');span.textContent='+';button.appendChild(span);}
-   const label=document.createElement('small');label.textContent='0'+(i+1);button.appendChild(label);button.addEventListener('click',()=>setActive(i));thumbs.appendChild(button);
+   const label=document.createElement('small');label.textContent='0'+(i+1);button.appendChild(label);button.addEventListener('click',()=>{setActive(i);stopAuto();startAuto();});thumbs.appendChild(button);
   });
-  panel.append(top,hero,thumbs);section.appendChild(panel);categoriesRoot.appendChild(section);setActive(0);
+  panel.addEventListener('mouseenter',stopAuto);panel.addEventListener('mouseleave',startAuto);
+  panel.addEventListener('focusin',stopAuto);panel.addEventListener('focusout',startAuto);
+  panel.append(top,hero,thumbs);section.appendChild(panel);categoriesRoot.appendChild(section);setActive(0);startAuto();
  });
 }
 const extraTranslations={heroEyebrow:["Professional Event Host","プロフェッショナル MC","Professional Event Host"],heroTagline:["KẾT NỐI VĂN HOÁ · DẪN DẮT CẢM XÚC · NÂNG TẦM SỰ KIỆN","文化をつなぎ、感動を届け、イベントの価値を高める","CONNECTING CULTURES · CREATING EMOTIONS · ELEVATING EVENTS"],aboutEyebrow:["About MC Xuân Trang","MC Xuân Trangについて","About MC Xuân Trang"],aboutP1:["Trang tốt nghiệp Cử nhân ngành Nhật Bản học, Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia TP.HCM vào năm 2022. Từ những năm cấp ba theo học lớp chuyên Anh, Trang đã nuôi dưỡng niềm yêu thích với ngôn ngữ và hành trình kết nối con người qua giao tiếp.","2022年、ベトナム国家大学ホーチミン市校 人文社会科学大学の日本学科を卒業。高校時代から英語を学び、言葉を通じて人と人をつなぐことに関心を持ってきました。","Trang graduated in Japanese Studies from the University of Social Sciences and Humanities, Vietnam National University Ho Chi Minh City, in 2022. With an English-focused high school background, she has long been passionate about languages and connecting people through communication."],aboutP2:["Năm 2019, khi còn là sinh viên năm nhất đại học, Trang bắt đầu bén duyên với công việc dẫn chương trình. Từ đó, Trang có cơ hội đồng hành cùng nhiều doanh nghiệp trong các sự kiện, nghi lễ trang trọng và hoạt động giao lưu văn hoá.","大学1年生だった2019年に司会活動を始め、企業イベント、式典、文化交流プログラムなど、さまざまな場で経験を重ねてきました。","Trang began her MC journey in 2019 as a first-year university student. Since then, she has hosted corporate events, formal ceremonies and cultural exchange programmes."],aboutP3:["Không chỉ dẫn dắt chương trình bằng ngôn ngữ, Trang luôn chú trọng tìm hiểu tinh thần sự kiện, văn hoá doanh nghiệp và cảm xúc của khách mời. Với phong cách duyên dáng, giàu năng lượng và linh hoạt trong từng tình huống, Trang mong muốn mang đến những chương trình chỉn chu, mạch lạc và đáng nhớ.","言葉を届けるだけでなく、イベントの趣旨や企業文化、ゲストの気持ちを理解することを大切にしています。上品さと活気、そして状況に応じた柔軟な対応で、心に残るステージをお届けします。","Beyond delivering a script, Trang takes time to understand each event’s purpose, corporate culture and guests’ emotions. Her style combines grace, energy and adaptability to create polished, engaging and memorable programmes."],aboutP4:["Với 7 năm kinh nghiệm và cơ hội cộng tác cùng gần 100 thương hiệu Nhật Bản và quốc tế, Trang luôn trân trọng mỗi lần được tin tưởng đồng hành.","司会経験7年以上。日本および海外の約100ブランド・企業とご一緒する機会をいただきました。","With 7 years of experience, Trang has had the pleasure of working with nearly 100 Japanese and international brands."],partnersEyebrow:["Trusted partnerships","信頼のパートナーシップ","Trusted partnerships"],partnersTitle:["Đối tác & thương hiệu đồng hành","パートナー企業","Partners & brands"],partnersLead:["Trân trọng sự tin tưởng từ gần 100 thương hiệu Nhật Bản và quốc tế.","日本および海外の約100ブランド・企業からのご信頼に感謝いたします。","Grateful for the trust of nearly 100 Japanese and international brands."],feedbackEyebrow:["Kind words","お客様の声","Kind words"],feedbackLead:["Những lời yêu thương và sự tin tưởng khách hàng gửi lại sau mỗi chương trình.","イベント終了後にいただいた温かいお言葉とご信頼をご紹介します。","A selection of kind words and trust shared by clients after each event."],videosEyebrow:["Real event footage","実際のイベント映像","Real event footage"],closingEyebrow:["Let’s create a memorable event","心に残るイベントを","Let’s create a memorable event"]};const T={
