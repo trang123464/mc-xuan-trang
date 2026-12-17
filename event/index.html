@@ -283,7 +283,6 @@ function renderFeedbackLanguage(){
  feedbackIndex=0;feedbackWrapping=false;feedbackTrack.scrollTo({left:0,behavior:'instant'});
  if(typeof startFeedbackAuto==='function')startFeedbackAuto();
 }
-renderFeedbackLanguage();
 let feedbackAutoTimer=null,feedbackIndex=0,feedbackWrapping=false;
 function feedbackSlides(){return [...feedbackTrack.querySelectorAll('.feedback-slide:not(.feedback-slide-clone)')]}
 function feedbackCenterLeft(slide){return slide.offsetLeft-feedbackTrack.offsetLeft-(feedbackTrack.clientWidth-slide.offsetWidth)/2}
@@ -445,7 +444,7 @@ const albumSubtitleI18n={
 "Sự kiện ra mắt sản phẩm Nisshin Seifun Welna.":["The Nisshin Seifun Welna product launch.","日清製粉ウェルナの新商品発表会。"],
 "Sự kiện ra mắt sản phẩm Welna kết hợp tri ân khách hàng.":["A Welna product launch combined with a customer appreciation event.","ウェルナの新商品発表とお客様感謝イベント。"],
 "Lễ ký kết hợp tác giữa Con Cưng và Morinaga.":["The partnership signing ceremony between Con Cung and Morinaga.","Con Cungと森永のパートナーシップ締結式。"],
-"Lễ họp báo Acecook – sử dụng một ảnh bìa duy nhất làm điểm nhấn.":["The Acecook press conference, presented with a signature cover image.","Acecookの記者発表会。印象的なメインビジュアルで紹介。"],
+"Sự kiện họp báo Acecook – sử dụng một ảnh bìa duy nhất làm điểm nhấn.":["The Acecook press conference, presented with a signature cover image.","Acecookの記者発表会。印象的なメインビジュアルで紹介。"],
 "Talkshow Acecook x VnExpress – sử dụng một ảnh bìa duy nhất làm điểm nhấn.":["The Acecook x VnExpress talk show, presented with a signature cover image.","Acecook x VnExpressのトークショー。印象的なメインビジュアルで紹介。"],
 "Chương trình trình diễn thời trang – kết nối phong cách, nghệ thuật và cảm xúc sân khấu.":["A fashion show bringing together style, artistry and stage emotion.","ファッションショー。スタイル、芸術、ステージの感動をつなぐイベント。"],
 "Chương trình giao lưu giải golf – kết nối cộng đồng và đối tác quốc tế.":["A golf networking event connecting communities and international partners.","ゴルフ交流イベント。コミュニティと海外パートナーの交流を深める機会。"],
@@ -475,7 +474,7 @@ function openEventAlbum(cat,eventNo){
   item[2].forEach((src,index)=>{const img=document.createElement('img');img.src=src;img.alt=item[0]+' – ảnh '+(index+1);img.loading=index<2?'eager':'lazy';img.onerror=()=>{img.alt='Không tải được ảnh '+(index+1);img.style.display='none';};albumPhotoGrid.appendChild(img);});
  }else if(item[1]){
   const img=document.createElement('img');img.src=item[1];img.alt=item[0];img.loading='lazy';albumPhotoGrid.appendChild(img);
- }else{albumPhotoGrid.hidden=false;const empty=document.createElement('div');empty.className='album-empty';empty.innerHTML=currentLang==='ja'?'<div><strong>アルバムを準備中です</strong><span>写真はアップロード後にこちらに表示されます。</span></div>':currentLang==='en'?'<div><strong>Album coming soon</strong><span>Event photos will appear here once uploaded.</span></div>':'<div><strong>Album đang được cập nhật</strong><span>Hình ảnh của chương trình sẽ xuất hiện tại đây sau khi được tải lên。</span></div>';albumPhotoGrid.appendChild(empty);}
+ }else{albumPhotoGrid.hidden=false;const empty=document.createElement('div');empty.className='album-empty';empty.innerHTML=currentLang==='ja'?'<div><strong>アルバムを準備中です</strong><span>写真はアップロード後にこちらに表示されます。</span></div>':currentLang==='en'?'<div><strong>Album coming soon</strong><span>Event photos will appear here once uploaded.</span></div>':'<div><strong>Album đang được cập nhật</strong><span>Hình ảnh của chương trình sẽ xuất hiện tại đây sau khi được tải lên.</span></div>';albumPhotoGrid.appendChild(empty);}
  albumDriveLink.style.display='none';albumModal.classList.add('open');albumModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
 function closeEventAlbum(){albumModal.classList.remove('open');albumModal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
