@@ -228,7 +228,9 @@ footer{padding:30px;text-align:center;font-size:.78rem;color:var(--muted);letter
  .container{width:calc(100% - 28px)}.navlinks{gap:7px 9px;font-size:.62rem}.stats-grid{gap:5px}
  .stat span{font-size:.59rem}.event-feature-top{font-size:.46rem}.event-feature-top span:last-child{font-size:.45rem}.event-feature-hero{min-height:310px}
 }
-.videos,#partners,#feedback{content-visibility:auto;contain-intrinsic-size:900px}
+#partners,#feedback{content-visibility:auto;contain-intrinsic-size:900px}
+/* Keep video embeds visible on mobile browsers; do not defer the whole video section. */
+.videos{content-visibility:visible;contain:none}.videos .video-card{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
  .feedback-feature,.event-feature-panel,.stat,.video-card,.section-motion{transition:none!important;animation:none!important}
  .feedback-feature.is-changing{opacity:1;transform:none;filter:none}
@@ -332,7 +334,7 @@ startFeedbackAuto();
 const header=document.getElementById('header');window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>40),{passive:true});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 document.querySelectorAll('.section').forEach(el=>{el.classList.add('section-motion');observer.observe(el)});
-document.querySelectorAll('.stat,.video-card,.feedback-feature').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*90+'ms';observer.observe(el)});
+document.querySelectorAll('.stat,.feedback-feature').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*90+'ms';observer.observe(el)});
 const statCounterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
  if(!entry.isIntersecting)return;
  const el=entry.target;statCounterObserver.unobserve(el);
