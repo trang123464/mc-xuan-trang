@@ -268,33 +268,47 @@ const feedbackItems=[
  {image:'57.jpg',alt:'Phản hồi từ đối tác sau chương trình livestream',quote:'“Sếp hơi kiệm lời, nhưng khi đã nói ‘OK’ thì có nghĩa là rất hài lòng. Mọi người cũng ghi nhận lượt xem tăng tự nhiên so với buổi livestream đầu tiên và mong muốn tiếp tục đồng hành ở những sự kiện tiếp theo.”',author:'ĐỐI TÁC · LIVESTREAM EVENT',label:'LIVESTREAM EVENT'}
 ];
 const feedbackTrack=document.getElementById('feedbackTrack');
-feedbackTrack.innerHTML=feedbackItems.map((item,i)=>'<article class="feedback-slide" aria-label="Phản hồi khách hàng '+(i+1)+'"><div class="feedback-slide-visual"><img src="images/feedback/'+item.image+'" alt="'+item.alt.replace(/"/g,'&quot;')+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"></div><div class="feedback-slide-copy"><span class="feedback-slide-label">'+item.label+'</span><blockquote>'+item.quote.replace(/^“|”$/g,'')+'</blockquote><p class="feedback-slide-author">— '+item.author+'</p></div></article>').join('');
-let feedbackAutoTimer=null,feedbackIndex=0;
+const feedbackMarkup=feedbackItems.map((item,i)=>'<article class="feedback-slide" aria-label="Phản hồi khách hàng '+(i+1)+'"><div class="feedback-slide-visual"><img src="images/feedback/'+item.image+'" alt="'+item.alt.replace(/"/g,'&quot;')+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"></div><div class="feedback-slide-copy"><span class="feedback-slide-label">'+item.label+'</span><blockquote>'+item.quote.replace(/^“|”$/g,'')+'</blockquote><p class="feedback-slide-author">— '+item.author+'</p></div></article>').join('');
+feedbackTrack.innerHTML=feedbackMarkup+feedbackItems.map((item,i)=>'<article class="feedback-slide feedback-slide-clone" aria-hidden="true"><div class="feedback-slide-visual"><img src="images/feedback/'+item.image+'" alt="" loading="lazy" decoding="async"></div><div class="feedback-slide-copy"><span class="feedback-slide-label">'+item.label+'</span><blockquote>'+item.quote.replace(/^“|”$/g,'')+'</blockquote><p class="feedback-slide-author">— '+item.author+'</p></div></article>').join('');
+let feedbackAutoTimer=null,feedbackIndex=0,feedbackWrapping=false;
+function feedbackSlides(){return [...feedbackTrack.querySelectorAll('.feedback-slide:not(.feedback-slide-clone)')]}
+function feedbackCenterLeft(slide){return slide.offsetLeft-feedbackTrack.offsetLeft-(feedbackTrack.clientWidth-slide.offsetWidth)/2}
 function stopFeedbackAuto(){if(feedbackAutoTimer){clearInterval(feedbackAutoTimer);feedbackAutoTimer=null}}
 function startFeedbackAuto(){
  stopFeedbackAuto();
  if(document.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  feedbackAutoTimer=setInterval(()=>{
-  const slides=[...feedbackTrack.querySelectorAll('.feedback-slide')];
-  if(!slides.length)return;
-  feedbackIndex=(feedbackIndex+1)%slides.length;
-  const target=slides[feedbackIndex];
-  const left=target.offsetLeft-feedbackTrack.offsetLeft-(feedbackTrack.clientWidth-target.offsetWidth)/2;
-  feedbackTrack.scrollTo({left:Math.max(0,left),behavior:'smooth'});
+  const originals=feedbackSlides();
+  if(!originals.length||feedbackWrapping)return;
+  if(feedbackIndex<originals.length-1){
+   feedbackIndex++;
+   feedbackTrack.scrollTo({left:Math.max(0,feedbackCenterLeft(originals[feedbackIndex])),behavior:'smooth'});
+  }else{
+   feedbackWrapping=true;
+   const firstClone=feedbackTrack.querySelector('.feedback-slide-clone');
+   feedbackTrack.scrollTo({left:Math.max(0,feedbackCenterLeft(firstClone)),behavior:'smooth'});
+   setTimeout(()=>{
+    const firstOriginal=originals[0];
+    feedbackTrack.scrollTo({left:Math.max(0,feedbackCenterLeft(firstOriginal)),behavior:'instant'});
+    feedbackIndex=0;
+    feedbackWrapping=false;
+   },950);
+  }
  },7600);
 }
 let feedbackScrollTimer=null;
 feedbackTrack.addEventListener('scroll',()=>{
  if(feedbackScrollTimer)clearTimeout(feedbackScrollTimer);
  feedbackScrollTimer=setTimeout(()=>{
-  const slides=[...feedbackTrack.querySelectorAll('.feedback-slide')];
+  if(feedbackWrapping)return;
+  const slides=feedbackSlides();
   if(!slides.length)return;
   const center=feedbackTrack.scrollLeft+feedbackTrack.clientWidth/2;
   feedbackIndex=slides.reduce((best,el,i)=>{
    const mid=el.offsetLeft+el.offsetWidth/2;
    return Math.abs(mid-center)<Math.abs(slides[best].offsetLeft+slides[best].offsetWidth/2-center)?i:best;
   },0);
- },120);
+ },150);
 },{passive:true});
 feedbackTrack.addEventListener('mouseenter',stopFeedbackAuto);
 feedbackTrack.addEventListener('mouseleave',startFeedbackAuto);
