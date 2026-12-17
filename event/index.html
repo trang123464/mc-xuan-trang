@@ -370,12 +370,12 @@ function renderCategories(){
     coverImages.forEach((src,j)=>{const cell=document.createElement('div');cell.className='event-cover-cell';cell.style.setProperty('--cover-bg','url("'+src.replace(/"/g,'%22')+'")');const im=document.createElement('img');im.src=src;im.alt=item[0]+' – ảnh bìa '+(j+1);im.loading='lazy';im.decoding='async';cell.appendChild(im);coverGrid.appendChild(cell);});
     hero.classList.remove('is-pending');
    }else if(coverImages.length===1||item[1]){
-    coverGrid.style.display='none';image.src=coverImages[0]||item[1];image.style.display='block';hero.classList.remove('is-pending');
+    coverGrid.style.display='none';image.classList.remove('is-changing');void image.offsetWidth;image.classList.add('is-changing');image.src=coverImages[0]||item[1];image.style.display='block';hero.classList.remove('is-pending');
    }else{coverGrid.style.display='none';image.removeAttribute('src');image.style.display='none';hero.classList.add('is-pending');}
    view.onclick=()=>openEventAlbum(cat,active+1);
    [...thumbs.children].forEach((button,j)=>button.classList.toggle('active',j===active));
   }
-  const startAuto=()=>{if(autoTimer||albums.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;autoTimer=setInterval(()=>setActive(active+1),9000);};
+  const startAuto=()=>{if(autoTimer||albums.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;autoTimer=setInterval(()=>setActive(active+1),7500);};
   const stopAuto=()=>{if(autoTimer){clearInterval(autoTimer);autoTimer=null;}};
   albums.forEach((item,i)=>{
    const button=document.createElement('button');button.type='button';button.className='event-thumb';button.setAttribute('aria-label',item[0]);
