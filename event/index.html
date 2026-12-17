@@ -62,9 +62,9 @@ footer{padding:30px;text-align:center;font-size:.78rem;color:var(--muted);letter
 .event-moments-heading .section-title{margin-bottom:12px}
 .event-moments-heading .lead{max-width:680px}
 .event-moments-viewport{overflow:hidden;position:relative;width:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.event-moments-track{display:flex;align-items:center;gap:18px;width:max-content;padding:8px 0;animation:eventMomentsRun 26s linear infinite;will-change:transform}
+.event-moments-track{display:flex;align-items:center;gap:22px;width:max-content;padding:12px 0;animation:eventMomentsRun 38s linear infinite;will-change:transform}
 .event-moments-viewport:hover .event-moments-track{animation-play-state:paused}
-.event-moment-card{flex:0 0 228px;height:154px;margin:0;overflow:hidden;border:7px solid #fff;border-radius:17px;background:#e8e0d4;box-shadow:0 9px 24px rgba(45,35,20,.12);transform:rotate(-1.2deg);transition:transform .45s ease,box-shadow .45s ease}
+.event-moment-card{flex:0 0 310px;height:208px;margin:0;overflow:hidden;border:7px solid #fff;border-radius:17px;background:#e8e0d4;box-shadow:0 9px 24px rgba(45,35,20,.12);transform:rotate(-1.2deg);transition:transform .45s ease,box-shadow .45s ease}
 .event-moment-card:nth-child(3n){transform:rotate(1.1deg)}
 .event-moment-card:hover{transform:translateY(-7px) rotate(0) scale(1.035);box-shadow:0 15px 30px rgba(45,35,20,.17)}
 .event-moment-card img{width:100%;height:100%;object-fit:cover}
@@ -73,7 +73,7 @@ footer{padding:30px;text-align:center;font-size:.78rem;color:var(--muted);letter
 .event-category-feature.visible .event-feature-panel{animation:categoryPanelIn .85s cubic-bezier(.2,.72,.2,1) both}
 @keyframes categoryPanelIn{from{opacity:.72;transform:translateY(22px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
 .event-feature-image.is-changing{animation:coverImageIn .85s cubic-bezier(.2,.7,.2,1) both}
-@media(max-width:760px){.event-moments{padding:48px 0 56px}.event-moments-heading{padding:0 17px 22px}.event-moments-heading .section-title{font-size:1.8rem}.event-moments-track{gap:12px;animation-duration:22s}.event-moment-card{flex-basis:158px;height:112px;border-width:5px;border-radius:13px}}
+@media(max-width:760px){.event-moments{padding:48px 0 56px}.event-moments-heading{padding:0 17px 22px}.event-moments-heading .section-title{font-size:1.8rem}.event-moments-track{gap:15px;animation-duration:42s}.event-moment-card{flex-basis:232px;height:156px;border-width:5px;border-radius:13px}}
 @media(prefers-reduced-motion:reduce){.event-moments-track{animation:none!important}.event-category-feature.visible .event-feature-panel{animation:none!important}}
 
 /* Three animated partner-logo rows */
@@ -165,6 +165,33 @@ footer{padding:30px;text-align:center;font-size:.78rem;color:var(--muted);letter
 
 
 
+
+/* Horizontal client testimonials: auto-advancing, no manual controls */
+.feedback-carousel{display:block;min-height:0;max-width:none;margin:34px auto 0;perspective:none;overflow:visible}
+.feedback-track{display:flex;gap:24px;width:100%;overflow-x:auto;overflow-y:hidden;padding:18px max(5vw,calc((100vw - 1120px)/2)) 34px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.feedback-track::-webkit-scrollbar{display:none}
+.feedback-slide{flex:0 0 min(680px,82vw);min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);background:#fff;border:1px solid rgba(183,145,91,.2);border-radius:24px;overflow:hidden;scroll-snap-align:center;box-shadow:0 18px 48px rgba(70,51,30,.12);transition:transform .65s ease,box-shadow .65s ease}
+.feedback-slide:hover{transform:translateY(-5px);box-shadow:0 24px 56px rgba(70,51,30,.16)}
+.feedback-slide-visual{min-height:310px;background:#f4eee5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.feedback-slide-visual img{width:100%;height:100%;min-height:310px;object-fit:contain;display:block}
+.feedback-slide-copy{padding:34px 32px;display:flex;flex-direction:column;justify-content:center;text-align:left}
+.feedback-slide-label{font-size:.62rem;letter-spacing:.16em;color:#a98045;font-weight:700;margin-bottom:18px}
+.feedback-slide-copy blockquote{font:italic 500 clamp(1rem,1.35vw,1.16rem)/1.85 'Be Vietnam Pro',sans-serif;color:#302a24;margin:0 0 24px}
+.feedback-slide-author{margin-top:auto;color:#ad8347;font-size:.72rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+.feedback-carousel:after{content:'Tự động chuyển · Có thể vuốt ngang để xem';display:block;text-align:center;color:#a69a89;font-size:.68rem;letter-spacing:.08em;margin:0 0 4px}
+@media(max-width:760px){
+ .feedback-carousel{margin-top:20px}
+ .feedback-track{gap:14px;padding:12px 5vw 24px}
+ .feedback-slide{flex-basis:88vw;grid-template-columns:1fr;border-radius:18px}
+ .feedback-slide-visual{min-height:0;height:clamp(190px,58vw,270px)}
+ .feedback-slide-visual img{min-height:0;height:100%;object-fit:contain}
+ .feedback-slide-copy{padding:22px 22px 24px}
+ .feedback-slide-copy blockquote{font-size:.92rem;line-height:1.75;margin-bottom:18px}
+ .feedback-slide-label{margin-bottom:12px}
+ .feedback-slide-author{font-size:.66rem}
+}
+@media(prefers-reduced-motion:reduce){.feedback-track{scroll-behavior:auto}.feedback-slide{transition:none}}
+
 @media(max-width:760px){.feedback-carousel{min-height:540px;margin-top:26px}.feedback-feature{width:min(90vw,530px);min-height:500px;border-radius:20px}.feedback-visual{height:240px}.feedback-words{padding:28px 25px;min-height:245px}.feedback-side{width:26%;height:300px;padding:18px 12px;opacity:.23}.feedback-side p{font-size:.78rem}.feedback-side span{font-size:.75rem}.feedback-side-left{left:-7%}.feedback-side-right{right:-7%}}
 @media(prefers-reduced-motion:reduce){.feedback-feature,.feedback-controls button{transition:none!important}}
 
@@ -225,7 +252,9 @@ footer{padding:30px;text-align:center;font-size:.78rem;color:var(--muted);letter
 <div class="video-heading"><span class="eyebrow" data-i18n="videosEyebrow">Real event footage</span><h2 class="section-title" data-i18n="videosTitle">Thước phim thực tế</h2><p class="lead" data-i18n="videosLead">Cùng xem lại những thước phim đầy cảm xúc – đong đầy qua các dấu mốc quan trọng của Quý Công ty.</p></div>
 <h3 class="video-group-title">Sự kiện doanh nghiệp</h3><div class="video-grid"><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1dlLI5JttlCs6L8aLciUzIho_dsrkBMwm/preview" title="Lễ Khánh Thành Nhà máy TAKIGAWA" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 01</span><h3>Lễ Khánh Thành Nhà máy TAKIGAWA</h3><a class="video-open" href="https://drive.google.com/file/d/1dlLI5JttlCs6L8aLciUzIho_dsrkBMwm/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1rMsvd7gIu92s-zA1AEGn9F7DxhTLZdrP/preview" title="Lễ Kỷ niệm 30 năm thành lập Penta Ocean Việt Nam" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 02</span><h3>Lễ Kỷ niệm 30 năm thành lập Penta Ocean Việt Nam</h3><a class="video-open" href="https://drive.google.com/file/d/1rMsvd7gIu92s-zA1AEGn9F7DxhTLZdrP/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1SE4X6pMNzIgk41TqQsEHJ4cvbv7GS_eB/preview" title="Year End Party & Kỷ niệm 20 năm Sankyu Việt Nam" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 03</span><h3>Year End Party & Kỷ niệm 20 năm Sankyu Việt Nam</h3><a class="video-open" href="https://drive.google.com/file/d/1SE4X6pMNzIgk41TqQsEHJ4cvbv7GS_eB/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/18gc-YFKtPr2NRXUZsdgAKHIMv4_MaEXj/preview" title="Lễ Kỷ niệm 10 năm thành lập KOYU & UNITEK" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 04</span><h3>Lễ Kỷ niệm 10 năm thành lập KOYU & UNITEK</h3><a class="video-open" href="https://drive.google.com/file/d/18gc-YFKtPr2NRXUZsdgAKHIMv4_MaEXj/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1kTc1PMF3HV5BhhJA1ulsa1OS40XwH4qX/preview" title="Nâng ly chúc mừng – Kỷ niệm 30 năm Acecook Việt Nam" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 05</span><h3>Nâng ly chúc mừng – Kỷ niệm 30 năm Acecook Việt Nam</h3><a class="video-open" href="https://drive.google.com/file/d/1kTc1PMF3HV5BhhJA1ulsa1OS40XwH4qX/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1uYHFpn6xKLdMP1rHWx2IrHKvmSQTtW_m/preview" title="Talkshow Nisshin Seifun Welna – Giao lưu cùng ca sĩ Orange" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 06</span><h3>Talkshow Nisshin Seifun Welna – Giao lưu cùng ca sĩ Orange</h3><a class="video-open" href="https://drive.google.com/file/d/1uYHFpn6xKLdMP1rHWx2IrHKvmSQTtW_m/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1gxH0HbKnm6GvHtuiyze9GaLG7_TUM5ov/preview" title="Lễ Khởi công Nidec Components Việt Nam" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 07</span><h3>Lễ Khởi công Nidec Components Việt Nam</h3><a class="video-open" href="https://drive.google.com/file/d/1gxH0HbKnm6GvHtuiyze9GaLG7_TUM5ov/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1cXbbYGAHaVgFcHCT7fPKKjyN_FUe16wU/preview" title="Sự kiện Golf Giao lưu Việt – Nhật" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 08</span><h3>Sự kiện Golf Giao lưu Việt – Nhật</h3><a class="video-open" href="https://drive.google.com/file/d/1cXbbYGAHaVgFcHCT7fPKKjyN_FUe16wU/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1g1yWcWpthRFMTzibG1Q23qSCpLigXIxC/preview" title="Giao lưu cùng CEO Cho Nami Japan" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 09</span><h3>Giao lưu cùng CEO Cho Nami Japan</h3><a class="video-open" href="https://drive.google.com/file/d/1g1yWcWpthRFMTzibG1Q23qSCpLigXIxC/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1FdCK-NUnozUif3jkusU5upKM3fpKGyar/preview" title="Karaoke – Kỷ niệm 19 năm thành lập I-Pex Việt Nam" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 10</span><h3>Karaoke – Kỷ niệm 19 năm thành lập I-Pex Việt Nam</h3><a class="video-open" href="https://drive.google.com/file/d/1FdCK-NUnozUif3jkusU5upKM3fpKGyar/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1OKaQKzEto6gC9I1UMN-iifX35CPzT87c/preview" title="Kỷ niệm 30 năm thành lập Japan Airlines" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 11</span><h3>Kỷ niệm 30 năm thành lập Japan Airlines</h3><a class="video-open" href="https://drive.google.com/file/d/1OKaQKzEto6gC9I1UMN-iifX35CPzT87c/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/159KJNLUjqdia9_h0wd_MBmcqSBSqXTyz/preview" title="Year End Party Daikan Việt Nam" loading="lazy" allow="autoplay" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">SỰ KIỆN DOANH NGHIỆP · 12</span><h3>Year End Party Daikan Việt Nam</h3><a class="video-open" href="https://drive.google.com/file/d/159KJNLUjqdia9_h0wd_MBmcqSBSqXTyz/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article></div>
 <h3 class="video-group-title bilingual-title">Sự kiện đa ngôn ngữ · Anh – Nhật</h3><div class="video-grid"><article class="video-card"><div class="video-frame"><iframe src="https://drive.google.com/file/d/1fgzIzgCyETMYZm1wfEMOEnUfDKfgM83s/preview" title="Giao lưu VVIP – Lễ ký kết Gamuda Land & Hankyu Hanshin Properties Corp." loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">ĐA NGÔN NGỮ · 01</span><h3>Giao lưu VVIP – Lễ ký kết Gamuda Land & Hankyu Hanshin Properties Corp.</h3><a class="video-open" href="https://drive.google.com/file/d/1fgzIzgCyETMYZm1wfEMOEnUfDKfgM83s/view" target="_blank" rel="noopener">Mở video trên Google Drive ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/V3FCpCUkN38" title="Giao lưu cùng khách hàng Philippines" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">ĐA NGÔN NGỮ · 02</span><h3>Giao lưu cùng khách hàng Philippines</h3><a class="video-open" href="https://youtu.be/V3FCpCUkN38" target="_blank" rel="noopener">Mở video trên YouTube ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/bYvBmt67mUQ" title="Lễ Khởi công LOGICROSS NAM THUAN PHASE 1 PROJECT" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">ĐA NGÔN NGỮ · 03</span><h3>Lễ Khởi công LOGICROSS NAM THUAN PHASE 1 PROJECT</h3><a class="video-open" href="https://youtu.be/bYvBmt67mUQ" target="_blank" rel="noopener">Mở video trên YouTube ↗</a></div></article><article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/pqow34C11wg" title="Hoi An Event" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-caption"><span class="video-type">ĐA NGÔN NGỮ · 04</span><h3>Hoi An Event</h3><a class="video-open" href="https://youtu.be/pqow34C11wg" target="_blank" rel="noopener">Mở video trên YouTube ↗</a></div></article></div>
-</div></section><section class="section feedback-section" id="feedback"><div class="container center"><span class="eyebrow" data-i18n="feedbackEyebrow">Kind words</span><h2 class="section-title" data-i18n="feedbackTitle">Feedback – Lời tri ân</h2><p class="lead" data-i18n="feedbackLead">Những lời yêu thương và sự tin tưởng khách hàng gửi lại sau mỗi chương trình.</p><div class="feedback-carousel" id="feedbackCarousel" aria-label="Khách hàng nói về MC Xuân Trang"><div class="feedback-side feedback-side-left" aria-hidden="true"><span>CLIENT<br>REVIEW</span><p>Trân trọng sự đồng hành và tận tâm trong từng khoảnh khắc.</p></div><article class="feedback-feature" id="feedbackFeature"><div class="feedback-visual"><img id="feedbackPhoto" src="images/feedback/52.jpg" alt="Feedback từ Wedding Planner sau lễ Gia Tiên và lễ Vu Quy" loading="lazy"><div class="feedback-image-fallback" id="feedbackImageFallback">WEDDING PLANNER<br><small>REVIEW PHOTO</small></div><span class="feedback-photo-label">WEDDING PLANNER REVIEW</span></div><div class="feedback-words"><span class="feedback-quote-mark">“</span><blockquote id="feedbackQuote">Cảm ơn chị Trang đã hỗ trợ dẫn dắt lễ Gia Tiên và lễ Vu Quy thật trang trọng và đáng nhớ.</blockquote><p class="feedback-author" id="feedbackAuthor">— WEDDING PLANNER</p></div></article><div class="feedback-side feedback-side-right" aria-hidden="true"><span>CLIENT<br>REVIEW</span><p>Mỗi lời chia sẻ là một dấu ấn đáng quý trên hành trình làm nghề.</p></div></div><div class="feedback-controls"><button type="button" id="feedbackPrev" aria-label="Phản hồi trước">‹</button><div class="feedback-dots" id="feedbackDots"><span class="active"></span></div><button type="button" id="feedbackNext" aria-label="Phản hồi tiếp theo">›</button></div></div></section>
+</div></section><section class="section feedback-section" id="feedback"><div class="container center"><span class="eyebrow" data-i18n="feedbackEyebrow">Kind words</span><h2 class="section-title" data-i18n="feedbackTitle">Feedback – Lời tri ân</h2><p class="lead" data-i18n="feedbackLead">Những lời yêu thương và sự tin tưởng khách hàng gửi lại sau mỗi chương trình.</p><div class="feedback-carousel" id="feedbackCarousel" aria-label="Khách hàng nói về MC Xuân Trang">
+ <div class="feedback-track" id="feedbackTrack"></div>
+</div></section>
 <section class="section closing"><div class="container center"><span class="eyebrow" data-i18n="closingEyebrow">Let’s create a memorable event</span><h2 class="section-title" data-i18n="closingTitle">Sự kiện đã sẵn sàng</h2><p class="lead" data-i18n="closingLead">Bạn cần một người thấu hiểu văn hoá để giữ trọn từng nhịp cảm xúc?</p><p class="closing-copy" data-i18n="closingCopy">Trang ở đây để lắng nghe và đồng hành, ứng biến linh hoạt để giúp Quý Công ty tận hưởng trọn vẹn những kỷ niệm đáng nhớ.</p></div></section>
 </main><div class="album-modal" id="albumModal" aria-hidden="true"><div class="album-panel" role="dialog" aria-modal="true" aria-labelledby="albumTitle"><button class="album-close" type="button" aria-label="Đóng">×</button><div class="album-photo"><img id="albumImage" src="" alt=""><div id="albumPhotoGrid" class="album-photo-grid" hidden></div></div><div class="album-meta"><div><span class="eyebrow">Event moments</span><h2 id="albumTitle">Album sự kiện</h2><p id="albumDescription" style="color:var(--muted);font-size:.84rem">Hình ảnh sự kiện sẽ được cập nhật sau.</p></div><a class="drive-link" id="albumDrive" href="https://drive.google.com/drive/folders/1voaYHIOaWO4IWmVxT4R4QGSHzeNPU0HR?usp=sharing" target="_blank" rel="noopener">Mở album ảnh & video trên Drive ↗</a></div></div></div><footer>© 2026 MC Xuân Trang · Professional Event Host</footer>
 <script>
@@ -238,32 +267,40 @@ const feedbackItems=[
  {image:'56.jpg',alt:'Lời cảm ơn từ ekip và đối tác sau chương trình',quote:'“Cảm ơn em đã hỗ trợ ekip hôm nay. Chúc em luôn vui vẻ và thành công. Hy vọng chị em mình sẽ sớm có dịp hợp tác lại!”',author:'ĐỐI TÁC · EVENT TEAM',label:'EVENT TEAM'},
  {image:'57.jpg',alt:'Phản hồi từ đối tác sau chương trình livestream',quote:'“Sếp hơi kiệm lời, nhưng khi đã nói ‘OK’ thì có nghĩa là rất hài lòng. Mọi người cũng ghi nhận lượt xem tăng tự nhiên so với buổi livestream đầu tiên và mong muốn tiếp tục đồng hành ở những sự kiện tiếp theo.”',author:'ĐỐI TÁC · LIVESTREAM EVENT',label:'LIVESTREAM EVENT'}
 ];
-let feedbackIndex=0,feedbackAutoTimer=null,feedbackSwapTimer=null;
-const feedbackFeature=document.getElementById('feedbackFeature');
-function showFeedback(index){
- feedbackIndex=(index+feedbackItems.length)%feedbackItems.length;
- const item=feedbackItems[feedbackIndex];feedbackFeature.classList.add('is-changing');
- if(feedbackSwapTimer)clearTimeout(feedbackSwapTimer);
- feedbackSwapTimer=setTimeout(()=>{
-  feedbackPhoto.style.display='block';feedbackFallback.style.display='none';feedbackPhoto.src='images/feedback/'+item.image;feedbackPhoto.alt=item.alt;
-  document.getElementById('feedbackQuote').textContent=item.quote;document.getElementById('feedbackAuthor').textContent='— '+item.author;
-  document.querySelector('.feedback-photo-label').textContent=item.label;
-  document.querySelectorAll('#feedbackDots span').forEach((dot,i)=>dot.classList.toggle('active',i===feedbackIndex));
-  requestAnimationFrame(()=>feedbackFeature.classList.remove('is-changing'));
- },650);
-}
-feedbackPhoto.addEventListener('error',()=>{feedbackPhoto.style.display='none';feedbackFallback.style.display='flex'});
-feedbackPhoto.addEventListener('load',()=>{feedbackPhoto.style.display='block';feedbackFallback.style.display='none'});
-const feedbackDots=document.getElementById('feedbackDots');feedbackDots.innerHTML='';
-feedbackItems.forEach((_,i)=>{const dot=document.createElement('span');if(i===0)dot.className='active';feedbackDots.appendChild(dot)});
+const feedbackTrack=document.getElementById('feedbackTrack');
+feedbackTrack.innerHTML=feedbackItems.map((item,i)=>'<article class="feedback-slide" aria-label="Phản hồi khách hàng '+(i+1)+'"><div class="feedback-slide-visual"><img src="images/feedback/'+item.image+'" alt="'+item.alt.replace(/"/g,'&quot;')+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"></div><div class="feedback-slide-copy"><span class="feedback-slide-label">'+item.label+'</span><blockquote>'+item.quote.replace(/^“|”$/g,'')+'</blockquote><p class="feedback-slide-author">— '+item.author+'</p></div></article>').join('');
+let feedbackAutoTimer=null,feedbackIndex=0;
 function stopFeedbackAuto(){if(feedbackAutoTimer){clearInterval(feedbackAutoTimer);feedbackAutoTimer=null}}
-function startFeedbackAuto(){stopFeedbackAuto();if(!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)feedbackAutoTimer=setInterval(()=>showFeedback(feedbackIndex+1),13500)}
-document.getElementById('feedbackPrev').addEventListener('click',()=>{showFeedback(feedbackIndex-1);startFeedbackAuto()});
-document.getElementById('feedbackNext').addEventListener('click',()=>{showFeedback(feedbackIndex+1);startFeedbackAuto()});
-document.getElementById('feedbackCarousel').addEventListener('mouseenter',stopFeedbackAuto);
-document.getElementById('feedbackCarousel').addEventListener('mouseleave',startFeedbackAuto);
+function startFeedbackAuto(){
+ stopFeedbackAuto();
+ if(document.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ feedbackAutoTimer=setInterval(()=>{
+  const slides=[...feedbackTrack.querySelectorAll('.feedback-slide')];
+  if(!slides.length)return;
+  feedbackIndex=(feedbackIndex+1)%slides.length;
+  if(feedbackIndex===0){feedbackTrack.scrollTo({left:0,behavior:'smooth'});}
+  else slides[feedbackIndex].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+ },7600);
+}
+let feedbackScrollTimer=null;
+feedbackTrack.addEventListener('scroll',()=>{
+ if(feedbackScrollTimer)clearTimeout(feedbackScrollTimer);
+ feedbackScrollTimer=setTimeout(()=>{
+  const slides=[...feedbackTrack.querySelectorAll('.feedback-slide')];
+  if(!slides.length)return;
+  const center=feedbackTrack.scrollLeft+feedbackTrack.clientWidth/2;
+  feedbackIndex=slides.reduce((best,el,i)=>{
+   const mid=el.offsetLeft+el.offsetWidth/2;
+   return Math.abs(mid-center)<Math.abs(slides[best].offsetLeft+slides[best].offsetWidth/2-center)?i:best;
+  },0);
+ },120);
+},{passive:true});
+feedbackTrack.addEventListener('mouseenter',stopFeedbackAuto);
+feedbackTrack.addEventListener('mouseleave',startFeedbackAuto);
+feedbackTrack.addEventListener('touchstart',stopFeedbackAuto,{passive:true});
+feedbackTrack.addEventListener('touchend',startFeedbackAuto,{passive:true});
 document.addEventListener('visibilitychange',()=>document.hidden?stopFeedbackAuto():startFeedbackAuto());
-showFeedback(0);startFeedbackAuto();
+startFeedbackAuto();
 const header=document.getElementById('header');window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>40),{passive:true});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 document.querySelectorAll('.section').forEach(el=>{el.classList.add('section-motion');observer.observe(el)});
