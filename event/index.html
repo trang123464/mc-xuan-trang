@@ -367,9 +367,48 @@ const albumImage=document.getElementById('albumImage');
 const albumPhotoGrid=document.getElementById('albumPhotoGrid');
 
 const albumDriveLink=document.getElementById('albumDrive');
+const albumTitleTranslations={
+"Japan Airlines – Kỷ niệm 30 năm":["Japan Airlines – 30th Anniversary","Japan Airlines – 30周年記念"],
+"Sumi-Hanel – Kỷ niệm 30 năm":["Sumi-Hanel – 30th Anniversary","Sumi-Hanel – 30周年記念"],
+"Sankyu Vietnam – Year End Party":["Sankyu Vietnam – Year-End Party","Sankyu Vietnam – 忘年会"],
+"Koyu & Unitek – Kỷ niệm 10 năm":["Koyu & Unitek – 10th Anniversary","Koyu & Unitek – 10周年記念"],
+"Ojitex – Kỷ niệm 25 năm":["Ojitex – 25th Anniversary","Ojitex – 25周年記念"],
+"Daikan Vietnam – Year End Party":["Daikan Vietnam – Year-End Party","Daikan Vietnam – 忘年会"],
+"I-Pex – Kỷ niệm 19 năm":["I-Pex – 19th Anniversary","I-Pex – 19周年記念"],
+"Logitem – Kỷ niệm 30 năm":["Logitem – 30th Anniversary","Logitem – 30周年記念"],
+"Khai trương Hachiban":["Hachiban Grand Opening","Hachiban 開店記念式典"],
+"Lễ khai trương nhà máy số 2 TAKIGAWA":["TAKIGAWA Factory No. 2 Grand Opening","TAKIGAWA第2工場 開所式"],
+"Lễ khánh thành Koyo Spring & Maruho Hatsujo":["Koyo Spring & Maruho Hatsujo Inauguration","Koyo Spring・Maruho Hatsujo 竣工式"],
+"Lễ khánh thành nhà máy Otsuka – Pocari Sweat":["Otsuka – Pocari Sweat Factory Inauguration","大塚・ポカリスエット工場 竣工式"],
+"Khai trương Hone Care":["Hone Care Grand Opening","Hone Care オープニングセレモニー"],
+"Lễ động thổ nhà máy Acecook Vĩnh Long mới":["Acecook Vinh Long New Factory Groundbreaking","Acecookビンロン新工場 起工式"],
+"Lễ khánh thành nhà máy Acecook Vĩnh Long mới":["Acecook Vinh Long New Factory Inauguration","Acecookビンロン新工場 竣工式"],
+"Lễ động thổ NIDEC":["NIDEC Groundbreaking Ceremony","NIDEC 起工式"],
+"Lễ ra mắt Làng Blockchain":["Blockchain Village Launch Event","ブロックチェーン・ビレッジ発表会"],
+"Lễ trao thiết bị Dioxin & môi trường do Chính phủ Nhật Bản tài trợ":["Handover Ceremony for Japan-Funded Dioxin & Environmental Equipment","日本政府支援によるダイオキシン・環境関連機材 引渡式"],
+"Họp báo AEON MALL":["AEON MALL Press Conference","AEON MALL 記者会見"],
+"Talkshow Chuyện nghề chuyện vị cùng Nikuichi":["Nikuichi – Career & Flavour Talk Show","Nikuichi「仕事と味わい」トークショー"],
+"Talkshow & kỷ niệm 15 năm Keieijuku":["Keieijuku Talk Show & 15th Anniversary","経営塾トークショー・15周年記念"],
+"Lễ ra mắt sản phẩm Nisshin Seifun Welna":["Nisshin Seifun Welna Product Launch","日清製粉ウェルナ 新商品発表会"],
+"Ra mắt sản phẩm Welna & tri ân khách hàng":["Welna Product Launch & Customer Appreciation","ウェルナ新商品発表・お客様感謝イベント"],
+"Lễ ký kết Con Cưng & Morinaga":["Con Cung & Morinaga Signing Ceremony","Con Cung・森永 契約締結式"],
+"Họp báo Acecook":["Acecook Press Conference","Acecook 記者会見"],
+"Talkshow Acecook x VnExpress":["Acecook x VnExpress Talk Show","Acecook x VnExpress トークショー"],
+"Fashion Show":["Fashion Show","ファッションショー"],
+"Giao lưu Giải Golf":["Golf Exchange Event","ゴルフ交流イベント"],
+"Lễ hội văn hóa & Cosplay tại Gigamall":["Gigamall Culture & Cosplay Festival","Gigamall 文化・コスプレフェスティバル"],
+"Lễ hội Tết Việt – Nhà Văn hóa Thanh niên TP.HCM":["Vietnamese Tet Festival – Ho Chi Minh City Youth Cultural House","ベトナム旧正月フェスティバル – ホーチミン市青年文化会館"],
+"Sự kiện văn hóa nghệ thuật nhạc cụ dân tộc":["Traditional Musical Instruments & Cultural Arts Event","伝統楽器・文化芸術イベント"],
+"Ngày hội tri ân khách hàng Nhật Bản":["Japanese Customer Appreciation Day","日本のお客様感謝デー"],
+"Giao lưu cùng Gari Garikun tại Ngày hội Việt – Nhật":["Gari Garikun at the Vietnam–Japan Festival","ベトナム・日本フェスティバル Gari Garikun交流イベント"],
+"Tri ân khách hàng tại Philippines":["Customer Appreciation Event in the Philippines","フィリピン お客様感謝イベント"],
+"Ra mắt phim Wish (Điều ước)":["Wish Film Premiere","映画『ウィッシュ』プレミア上映会"],
+"Sự kiện livestream Ahamove":["Ahamove Livestream Event","Ahamove ライブ配信イベント"]
+};
+function getAlbumTitle(title){const translated=albumTitleTranslations[title];return currentLang==='ja'?(translated?.[1]||title):currentLang==='en'?(translated?.[0]||title):title;}
 function openEventAlbum(cat,eventNo){
  const item=eventAlbums[cat.id][eventNo-1];
- document.getElementById('albumTitle').textContent=item[0];
+ document.getElementById('albumTitle').textContent=getAlbumTitle(item[0]);
  document.getElementById('albumDescription').textContent=item[3]|| (Array.isArray(item[2])?'Đang tải toàn bộ ảnh từ album sự kiện.':'Ảnh đại diện được chọn từ folder sự kiện gốc.');
  albumImage.hidden=true;albumPhotoGrid.innerHTML='';
  albumPhotoGrid.hidden=false;
@@ -391,7 +430,7 @@ function renderCategories(){
   const albums=eventAlbums[cat.id]||[],section=document.createElement('section');section.className='event-category event-category-feature reveal';
   const panel=document.createElement('div');panel.className='event-feature-panel';
   const top=document.createElement('div');top.className='event-feature-top';
-  const kicker=document.createElement('span');kicker.textContent='0'+(index+1)+'  /  '+cat.vi.toUpperCase();
+  const kicker=document.createElement('span');kicker.textContent='0'+(index+1)+'  /  '+(currentLang==='ja'?cat.ja:currentLang==='en'?cat.en:cat.vi).toUpperCase();
   const count=document.createElement('span');count.textContent=('0'+albums.length)+' '+(currentLang==='ja'||currentLang==='en'?'EVENT ALBUMS':'ALBUM SỰ KIỆN');top.append(kicker,count);
   const hero=document.createElement('div');hero.className='event-feature-hero';
   const image=document.createElement('img');image.className='event-feature-image';image.alt='';image.loading='lazy';image.decoding='async';
@@ -415,7 +454,7 @@ function renderCategories(){
   function setActive(i){
    if(!albums.length)return;
    active=(i+albums.length)%albums.length;const item=albums[active],coverImages=coverImagesFor(item,active);
-   copy.classList.remove('is-entering');void copy.offsetWidth;copy.classList.add('is-entering');title.textContent=item[0];
+   copy.classList.remove('is-entering');void copy.offsetWidth;copy.classList.add('is-entering');title.textContent=getAlbumTitle(item[0]);
    description.textContent=item[3]||(Array.isArray(item[2])?item[2].length+' ảnh sự kiện':'Khoảnh khắc tiêu biểu trong chương trình Trang đồng hành.');
    coverGrid.innerHTML='';
    if(coverImages.length>1){
