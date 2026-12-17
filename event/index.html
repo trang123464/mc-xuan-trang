@@ -420,18 +420,62 @@ const albumTitleTranslations={
 "Sự kiện livestream Ahamove":["Ahamove Livestream Event","Ahamove ライブ配信イベント"]
 };
 function getAlbumTitle(title){const translated=albumTitleTranslations[title];return currentLang==='ja'?(translated?.[1]||title):currentLang==='en'?(translated?.[0]||title):title;}
+const albumSubtitleI18n={
+"Kỷ niệm 30 năm Japan Airlines – một dấu mốc đáng nhớ trong hành trình kết nối Việt Nam và Nhật Bản.":["A memorable 30th anniversary milestone celebrating the connection between Vietnam and Japan.","Japan Airlinesの30周年を記念し、ベトナムと日本をつなぐ大切な節目を祝うイベント。"],
+"Đêm gala kỷ niệm 30 năm Sumi-Hanel.":["A gala celebrating Sumi-Hanel’s 30th anniversary.","Sumi-Hanelの創立30周年を祝う記念ガラ。"],
+"Year End Party của Sankyu Vietnam.":["Sankyu Vietnam’s year-end celebration.","Sankyu Vietnamの忘年会。"],
+"Chương trình kỷ niệm 10 năm Koyu & Unitek.":["A celebration of Koyu & Unitek’s 10th anniversary.","Koyu & Unitekの10周年記念イベント。"],
+"Dấu mốc 25 năm Ojitex Việt Nam.":["Celebrating 25 years of Ojitex Vietnam.","Ojitex Vietnamの25周年記念。"],
+"Year End Party của Daikan Vietnam.":["Daikan Vietnam’s year-end celebration.","Daikan Vietnamの忘年会。"],
+"Chương trình kỷ niệm 19 năm thành lập I-Pex Việt Nam.":["Celebrating the 19th anniversary of I-Pex Vietnam.","I-Pex Vietnamの創立19周年記念イベント。"],
+"Dấu mốc 30 năm Logitem Việt Nam.":["Celebrating 30 years of Logitem Vietnam.","Logitem Vietnamの30周年記念。"],
+"Lễ khai trương Hachiban – đánh dấu khởi đầu cho một không gian và hành trình mới.":["The grand opening of Hachiban, marking the beginning of a new space and journey.","Hachibanのグランドオープン。新たな空間と歩みの始まりを祝うセレモニー。"],
+"Lễ khai trương nhà máy số 2 TAKIGAWA – cột mốc mở rộng hoạt động sản xuất.":["The opening of TAKIGAWA’s second factory, marking an expansion of production.","TAKIGAWA第2工場の開所式。生産体制の拡大を記念する節目。"],
+"Lễ khánh thành Koyo Spring & Maruho Hatsujo – ghi dấu bước phát triển mới trong hợp tác doanh nghiệp.":["The inauguration of Koyo Spring & Maruho Hatsujo, celebrating a new milestone in business collaboration.","Koyo Spring & Maruho Hatsujoの竣工式。企業間協力の新たな発展を記念するイベント。"],
+"Lễ khánh thành nhà máy Otsuka – Pocari Sweat.":["The inauguration of the Otsuka – Pocari Sweat factory.","大塚製薬・ポカリスエット工場の竣工式。"],
+"Sự kiện khai trương Hone Care – đánh dấu sự hiện diện và khởi đầu mới.":["The grand opening of Hone Care, marking its arrival and a new beginning.","Hone Careのグランドオープン。新たなスタートを祝うイベント。"],
+"Lễ động thổ nhà máy Acecook Vĩnh Long mới – khởi đầu cho một công trình mới.":["The groundbreaking ceremony for Acecook’s new Vinh Long factory.","Acecookビンロン新工場の起工式。新たなプロジェクトの始まり。"],
+"Lễ khánh thành nhà máy Acecook Vĩnh Long mới.":["The inauguration of Acecook’s new Vinh Long factory.","Acecookビンロン新工場の竣工式。"],
+"Lễ động thổ NIDEC – nghi thức khởi đầu cho dự án và chặng đường phát triển mới.":["NIDEC’s groundbreaking ceremony, marking the start of a new project and chapter of growth.","NIDECの起工式。新たなプロジェクトと発展の第一歩を記念する式典。"],
+"Sự kiện ra mắt Làng Blockchain – kết nối cộng đồng, công nghệ và những ý tưởng đổi mới.":["The launch of Blockchain Village, connecting community, technology and innovative ideas.","ブロックチェーン・ビレッジの発表会。コミュニティ、テクノロジー、革新的なアイデアをつなぐイベント。"],
+"Lễ bàn giao thiết bị Dioxin và môi trường do Chính phủ Nhật Bản tài trợ.":["The handover ceremony for Dioxin and environmental equipment funded by the Government of Japan.","日本政府の支援によるダイオキシン・環境関連機材の引渡し式。"],
+"Sự kiện họp báo AEON MALL.":["The AEON MALL press conference.","イオンモールの記者発表会。"],
+"Talkshow “Chuyện nghề chuyện vị” cùng Nikuichi.":["The “Stories of Careers and Flavours” talk show with Nikuichi.","Nikuichiと開催したトークショー「仕事と味わいの物語」。"],
+"Talkshow và lễ kỷ niệm 15 năm Keieijuku.":["A talk show and celebration of Keieijuku’s 15th anniversary.","Keieijukuのトークショーおよび創立15周年記念イベント。"],
+"Sự kiện ra mắt sản phẩm Nisshin Seifun Welna.":["The Nisshin Seifun Welna product launch.","日清製粉ウェルナの新商品発表会。"],
+"Sự kiện ra mắt sản phẩm Welna kết hợp tri ân khách hàng.":["A Welna product launch combined with a customer appreciation event.","ウェルナの新商品発表とお客様感謝イベント。"],
+"Lễ ký kết hợp tác giữa Con Cưng và Morinaga.":["The partnership signing ceremony between Con Cung and Morinaga.","Con Cungと森永のパートナーシップ締結式。"],
+"Lễ họp báo Acecook – sử dụng một ảnh bìa duy nhất làm điểm nhấn.":["The Acecook press conference, presented with a signature cover image.","Acecookの記者発表会。印象的なメインビジュアルで紹介。"],
+"Talkshow Acecook x VnExpress – sử dụng một ảnh bìa duy nhất làm điểm nhấn.":["The Acecook x VnExpress talk show, presented with a signature cover image.","Acecook x VnExpressのトークショー。印象的なメインビジュアルで紹介。"],
+"Chương trình trình diễn thời trang – kết nối phong cách, nghệ thuật và cảm xúc sân khấu.":["A fashion show bringing together style, artistry and stage emotion.","ファッションショー。スタイル、芸術、ステージの感動をつなぐイベント。"],
+"Chương trình giao lưu giải golf – kết nối cộng đồng và đối tác quốc tế.":["A golf networking event connecting communities and international partners.","ゴルフ交流イベント。コミュニティと海外パートナーの交流を深める機会。"],
+"Lễ hội văn hóa và Cosplay tại Gigamall.":["A cultural and cosplay festival at Gigamall.","Gigamallで開催された文化・コスプレフェスティバル。"],
+"Lễ hội Tết Việt tại Nhà Văn hóa Thanh niên TP.HCM.":["A Vietnamese Lunar New Year festival at Ho Chi Minh City Youth Cultural House.","ホーチミン市青年文化会館で開催されたベトナム旧正月フェスティバル。"],
+"Sự kiện văn hóa nghệ thuật tôn vinh âm sắc và nhạc cụ dân tộc.":["A cultural arts event celebrating the sounds and instruments of traditional music.","伝統音楽の音色と民族楽器をたたえる文化芸術イベント。"],
+"Ngày hội tri ân khách hàng Nhật Bản.":["A customer appreciation day for Japanese clients.","日本のお客様への感謝イベント。"],
+"Giao lưu cùng thương hiệu kem Gari Garikun tại Ngày hội Việt – Nhật.":["An engagement event with ice cream brand Gari Garikun at the Vietnam–Japan Festival.","ベトナム・日本フェスティバルでのアイスブランド「ガリガリ君」との交流イベント。"],
+"Sự kiện tri ân khách hàng tại Philippines.":["A customer appreciation event in the Philippines.","フィリピンで開催されたお客様感謝イベント。"],
+"Sự kiện ra mắt phim Wish (Điều ước).":["The premiere of the film Wish.","映画『ウィッシュ』のプレミアイベント。"],
+"Chương trình livestream Ahamove.":["An Ahamove livestream event.","Ahamoveのライブ配信イベント。"]
+};
+function getAlbumDescription(item){
+ if(currentLang==='vi')return item[3]||(Array.isArray(item[2])?item[2].length+' ảnh sự kiện':'Khoảnh khắc tiêu biểu trong chương trình Trang đồng hành.');
+ const t=albumSubtitleI18n[item[3]];
+ if(t)return t[currentLang==='ja'?1:0];
+ return currentLang==='ja'?'イベントの印象的な瞬間をご紹介します。':'Highlights from this event hosted by Trang.';
+}
 function openEventAlbum(cat,eventNo){
  const item=eventAlbums[cat.id][eventNo-1];
  document.getElementById('albumTitle').textContent=getAlbumTitle(item[0]);
- document.getElementById('albumDescription').textContent=item[3]|| (Array.isArray(item[2])?'Đang tải toàn bộ ảnh từ album sự kiện.':'Ảnh đại diện được chọn từ folder sự kiện gốc.');
+ document.getElementById('albumDescription').textContent=getAlbumDescription(item);
  albumImage.hidden=true;albumPhotoGrid.innerHTML='';
  albumPhotoGrid.hidden=false;
  if(Array.isArray(item[2])){
-  document.getElementById('albumDescription').textContent=item[2].length+' ảnh trong album '+item[0]+'.';
+  document.getElementById('albumDescription').textContent=currentLang==='vi'?item[2].length+' ảnh trong album '+item[0]+'.':currentLang==='ja'?item[2].length+'枚の写真を収録したアルバム「'+getAlbumTitle(item[0])+'」。':item[2].length+' photos in the '+getAlbumTitle(item[0])+' album.';
   item[2].forEach((src,index)=>{const img=document.createElement('img');img.src=src;img.alt=item[0]+' – ảnh '+(index+1);img.loading=index<2?'eager':'lazy';img.onerror=()=>{img.alt='Không tải được ảnh '+(index+1);img.style.display='none';};albumPhotoGrid.appendChild(img);});
  }else if(item[1]){
   const img=document.createElement('img');img.src=item[1];img.alt=item[0];img.loading='lazy';albumPhotoGrid.appendChild(img);
- }else{albumPhotoGrid.hidden=false;const empty=document.createElement('div');empty.className='album-empty';empty.innerHTML='<div><strong>Album đang được cập nhật</strong><span>Hình ảnh của chương trình sẽ xuất hiện tại đây sau khi được tải lên.</span></div>';albumPhotoGrid.appendChild(empty);}
+ }else{albumPhotoGrid.hidden=false;const empty=document.createElement('div');empty.className='album-empty';empty.innerHTML=currentLang==='ja'?'<div><strong>アルバムを準備中です</strong><span>写真はアップロード後にこちらに表示されます。</span></div>':currentLang==='en'?'<div><strong>Album coming soon</strong><span>Event photos will appear here once uploaded.</span></div>':'<div><strong>Album đang được cập nhật</strong><span>Hình ảnh của chương trình sẽ xuất hiện tại đây sau khi được tải lên。</span></div>';albumPhotoGrid.appendChild(empty);}
  albumDriveLink.style.display='none';albumModal.classList.add('open');albumModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
 function closeEventAlbum(){albumModal.classList.remove('open');albumModal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
@@ -469,7 +513,7 @@ function renderCategories(){
    if(!albums.length)return;
    active=(i+albums.length)%albums.length;const item=albums[active],coverImages=coverImagesFor(item,active);
    copy.classList.remove('is-entering');void copy.offsetWidth;copy.classList.add('is-entering');title.textContent=getAlbumTitle(item[0]);
-   description.textContent=item[3]||(Array.isArray(item[2])?item[2].length+' ảnh sự kiện':'Khoảnh khắc tiêu biểu trong chương trình Trang đồng hành.');
+   description.textContent=getAlbumDescription(item);
    coverGrid.innerHTML='';
    if(coverImages.length>1){
     image.removeAttribute('src');image.style.display='none';coverGrid.style.display='grid';
