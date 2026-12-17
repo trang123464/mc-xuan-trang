@@ -62,7 +62,7 @@ footer{padding:30px;text-align:center;font-size:.78rem;color:var(--muted);letter
 .event-moments-heading .section-title{margin-bottom:12px}
 .event-moments-heading .lead{max-width:680px}
 .event-moments-viewport{overflow:hidden;position:relative;width:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.event-moments-track{display:flex;align-items:center;gap:22px;width:max-content;padding:12px 0;animation:eventMomentsRun 180s linear infinite;will-change:transform}
+.event-moments-track{display:flex;align-items:center;gap:22px;width:max-content;padding:12px 0;animation:eventMomentsRun 250s linear infinite;will-change:transform}
 .event-moments-viewport:hover .event-moments-track{animation-play-state:paused}
 .event-moment-card{flex:0 0 360px;height:240px;margin:0;overflow:hidden;border:7px solid #fff;border-radius:17px;background:#e8e0d4;box-shadow:0 9px 24px rgba(45,35,20,.12);transform:rotate(-1.2deg);transition:transform .45s ease,box-shadow .45s ease}
 .event-moment-card:nth-child(3n){transform:rotate(1.1deg)}
@@ -73,7 +73,7 @@ footer{padding:30px;text-align:center;font-size:.78rem;color:var(--muted);letter
 .event-category-feature.visible .event-feature-panel{animation:categoryPanelIn .85s cubic-bezier(.2,.72,.2,1) both}
 @keyframes categoryPanelIn{from{opacity:.72;transform:translateY(22px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
 .event-feature-image.is-changing{animation:coverImageIn .85s cubic-bezier(.2,.7,.2,1) both}
-@media(max-width:760px){.event-moments{padding:48px 0 56px}.event-moments-heading{padding:0 17px 22px}.event-moments-heading .section-title{font-size:1.8rem}.event-moments-track{gap:15px;animation-duration:180s}.event-moment-card{flex-basis:260px;height:174px;border-width:5px;border-radius:13px}}
+@media(max-width:760px){.event-moments{padding:48px 0 56px}.event-moments-heading{padding:0 17px 22px}.event-moments-heading .section-title{font-size:1.8rem}.event-moments-track{gap:15px;animation-duration:250s}.event-moment-card{flex-basis:260px;height:174px;border-width:5px;border-radius:13px}}
 @media(prefers-reduced-motion:reduce){.event-moments-track{animation:none!important}.event-category-feature.visible .event-feature-panel{animation:none!important}}
 
 /* Three animated partner-logo rows */
