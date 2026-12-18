@@ -593,7 +593,7 @@ function applyVideoLanguage(l){
 }function applyLang(l){
  currentLang=l;document.documentElement.lang=l;let t=T[l];
  Object.entries(extraTranslations).forEach(([k,v])=>document.querySelectorAll('[data-i18n="'+k+'"]').forEach(el=>el.innerHTML=v[l==='vi'?0:l==='ja'?1:2]));
- document.querySelectorAll('.navlinks > a').forEach((a,i)=>{if(t.nav[i])a.textContent=t.nav[i]});
+ document.querySelectorAll('.navlinks > a, .navlinks > details > summary').forEach((a,i)=>{if(t.nav[i])a.textContent=t.nav[i]});
  const videoNavText={vi:{menu:'Video',vj:'Nghe Trang dẫn tiếng Việt – Nhật',en:'Nghe Trang dẫn tiếng Anh'},ja:{menu:'動画',vj:'ベトナム語・日本語での司会',en:'英語での司会'},en:{menu:'Videos',vj:'Watch Trang host in Vietnamese & Japanese',en:'Watch Trang host in English'}};
  document.querySelector('[data-video-menu-label]').textContent=videoNavText[l].menu;
  document.querySelectorAll('[data-video-nav]').forEach(a=>a.textContent=videoNavText[l][a.dataset.videoNav]);
